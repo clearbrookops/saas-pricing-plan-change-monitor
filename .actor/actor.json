@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "saas-pricing-plan-change-monitor",
+  "title": "SaaS Pricing & Plan Change Monitor — Competitor Diff Tracker",
+  "description": "Monitor competitor SaaS pricing pages automatically. Extract visible prices, plan tiers, free/enterprise flags, and detect PRICE_CHANGED, TIER_CHANGED, or COPY_CHANGED diffs across runs. Zero browsers, n8n & MCP ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

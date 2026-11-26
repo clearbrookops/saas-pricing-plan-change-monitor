@@ -1,0 +1,49 @@
+{
+  "title": "SaaS Pricing & Plan Change Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "Target Pricing Pages",
+      "type": "array",
+      "description": "List of SaaS pricing URLs as strings or {name, url} objects.",
+      "editor": "json",
+      "default": [
+        { "name": "Linear", "url": "https://linear.app/pricing" },
+        { "name": "Supabase", "url": "https://supabase.com/pricing" },
+        { "name": "Basecamp", "url": "https://basecamp.com/pricing" }
+      ],
+      "prefill": [
+        { "name": "Linear", "url": "https://linear.app/pricing" },
+        { "name": "Supabase", "url": "https://supabase.com/pricing" },
+        { "name": "Basecamp", "url": "https://basecamp.com/pricing" }
+      ]
+    },
+    "onlyChanges": {
+      "title": "Output Changes Only (Alert Mode)",
+      "type": "boolean",
+      "description": "If enabled, emit only vendors whose pricing, tiers, or copy changed since the previous snapshot.",
+      "default": false
+    },
+    "includeCopyChanges": {
+      "title": "Alert on Copy / Limit Changes",
+      "type": "boolean",
+      "description": "When onlyChanges is enabled, also emit COPY_CHANGED rows when page text changes even if headline prices stayed the same.",
+      "default": true
+    },
+    "stateStoreName": {
+      "title": "Snapshot Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist baseline snapshots across scheduled runs.",
+      "editor": "textfield",
+      "default": "pricing-diff-state"
+    },
+    "requestDelaySec": {
+      "title": "Delay Between Pages (sec)",
+      "type": "number",
+      "description": "Polite delay between HTTP requests.",
+      "default": 0.3
+    }
+  },
+  "required": ["targets"]
+}

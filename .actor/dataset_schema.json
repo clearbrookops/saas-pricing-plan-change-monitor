@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SaaS Pricing & Change Overview",
+      "transformation": {
+        "fields": [
+          "vendor",
+          "changeType",
+          "currency",
+          "prices",
+          "tiers",
+          "addedPrices",
+          "removedPrices",
+          "hasFreeTier",
+          "hasEnterpriseTier",
+          "hasAnnualDiscount",
+          "changeSummary",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "vendor": { "label": "Vendor", "format": "text" },
+          "changeType": { "label": "Change", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "prices": { "label": "Visible Prices", "format": "array" },
+          "tiers": { "label": "Plan Tiers", "format": "array" },
+          "addedPrices": { "label": "Added Prices", "format": "array" },
+          "removedPrices": { "label": "Removed Prices", "format": "array" },
+          "hasFreeTier": { "label": "Free Tier", "format": "boolean" },
+          "hasEnterpriseTier": { "label": "Enterprise", "format": "boolean" },
+          "hasAnnualDiscount": { "label": "Annual Disc.", "format": "boolean" },
+          "changeSummary": { "label": "Alert Summary", "format": "text" },
+          "url": { "label": "Pricing URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
