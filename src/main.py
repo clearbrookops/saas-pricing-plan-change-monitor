@@ -14,12 +14,18 @@ from src.parser import extract_pricing_snapshot, fetch_html, parse_target
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DIR = ROOT / "local_storage"
 
+DEFAULT_TARGETS: List[Dict[str, str]] = [
+    {"name": "Linear", "url": "https://linear.app/pricing"},
+    {"name": "Supabase", "url": "https://supabase.com/pricing"},
+    {"name": "Basecamp", "url": "https://basecamp.com/pricing"},
+]
+
 
 def run_pipeline(
     cfg: Dict[str, Any], prev_state: Dict[str, Any]
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any], List[Dict[str, Any]]]:
     """Fetch, parse, and diff all configured SaaS pricing URLs."""
-    targets = cfg.get("targets") or []
+    targets = cfg.get("targets") or DEFAULT_TARGETS
     only_changes = bool(cfg.get("onlyChanges", False))
     include_copy_changes = bool(cfg.get("includeCopyChanges", True))
     delay = float(cfg.get("requestDelaySec", 0.3))

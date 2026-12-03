@@ -74,3 +74,25 @@ def test_diff_lifecycle_initial_unchanged_price_tier_copy():
     s_copy = extract_pricing_snapshot("Acme", "https://acme.com/pricing", HTML_V4_COPY_ONLY)
     r5, _ = diff_vendor_snapshot(s_copy, st2, checked_at="2026-11-28T00:00:00Z")
     assert r5["changeType"] == "COPY_CHANGED"
+
+
+def test_empty_input_falls_back_to_default_targets(monkeypatch):
+    from src import main as pricing_main
+
+    seen = []
+
+    def fake_fetch(url, timeout=25):
+        seen.append(url)
+        return 200, url, HTML_V1
+
+    monkeypatch.setattr(pricing_main, "fetch_html", fake_fetch)
+    records, _, summaries = pricing_main.run_pipeline({}, {})
+
+    assert seen == [
+        "https://linear.app/pricing",
+        "https://supabase.com/pricing",
+        "https://basecamp.com/pricing",
+    ]
+    assert len(summaries) == 3
+    assert len(records) == 3
+    assert all(r["changeType"] == "INITIAL" for r in records)

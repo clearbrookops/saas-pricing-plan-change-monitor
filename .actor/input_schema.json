@@ -8,6 +8,8 @@
       "type": "array",
       "description": "List of SaaS pricing URLs as strings or {name, url} objects.",
       "editor": "json",
+      "sectionCaption": "Target SaaS Pricing Pages",
+      "sectionDescription": "Add competitor /pricing URLs to monitor. Defaults to Linear, Supabase, and Basecamp if omitted.",
       "default": [
         { "name": "Linear", "url": "https://linear.app/pricing" },
         { "name": "Supabase", "url": "https://supabase.com/pricing" },
@@ -23,6 +25,8 @@
       "title": "Output Changes Only (Alert Mode)",
       "type": "boolean",
       "description": "If enabled, emit only vendors whose pricing, tiers, or copy changed since the previous snapshot.",
+      "sectionCaption": "Diff & Alert Settings",
+      "sectionDescription": "Configure stateful change detection across scheduled runs.",
       "default": false
     },
     "includeCopyChanges": {
@@ -42,8 +46,10 @@
       "title": "Delay Between Pages (sec)",
       "type": "number",
       "description": "Polite delay between HTTP requests.",
+      "sectionCaption": "Rate Control",
+      "sectionDescription": "Delay between HTTP requests to target pricing pages.",
       "default": 0.3
     }
   },
-  "required": ["targets"]
+  "required": []
 }
