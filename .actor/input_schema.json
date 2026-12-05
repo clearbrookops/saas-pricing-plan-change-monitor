@@ -6,19 +6,19 @@
     "targets": {
       "title": "Target Pricing Pages",
       "type": "array",
-      "description": "List of SaaS pricing URLs as strings or {name, url} objects.",
-      "editor": "json",
+      "description": "List of SaaS pricing page URLs (e.g. 'https://linear.app/pricing'). Defaults to Linear, Supabase, and Basecamp if omitted.",
+      "editor": "stringList",
       "sectionCaption": "Target SaaS Pricing Pages",
       "sectionDescription": "Add competitor /pricing URLs to monitor. Defaults to Linear, Supabase, and Basecamp if omitted.",
       "default": [
-        { "name": "Linear", "url": "https://linear.app/pricing" },
-        { "name": "Supabase", "url": "https://supabase.com/pricing" },
-        { "name": "Basecamp", "url": "https://basecamp.com/pricing" }
+        "https://linear.app/pricing",
+        "https://supabase.com/pricing",
+        "https://basecamp.com/pricing"
       ],
       "prefill": [
-        { "name": "Linear", "url": "https://linear.app/pricing" },
-        { "name": "Supabase", "url": "https://supabase.com/pricing" },
-        { "name": "Basecamp", "url": "https://basecamp.com/pricing" }
+        "https://linear.app/pricing",
+        "https://supabase.com/pricing",
+        "https://basecamp.com/pricing"
       ]
     },
     "onlyChanges": {

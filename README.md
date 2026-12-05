@@ -26,9 +26,9 @@ Built by **[Clearbrook Ops](https://clearbrookops.com/tools.html)** for **B2B pr
 ```json
 {
   "targets": [
-    { "name": "Linear", "url": "https://linear.app/pricing" },
-    { "name": "Supabase", "url": "https://supabase.com/pricing" },
-    { "name": "Basecamp", "url": "https://basecamp.com/pricing" }
+    "https://linear.app/pricing",
+    "https://supabase.com/pricing",
+    "https://basecamp.com/pricing"
   ],
   "onlyChanges": false,
   "includeCopyChanges": true
@@ -124,7 +124,7 @@ Import our 4-node **Weekly Competitor Pricing Diff Slack Alert** template (zero 
 curl -X POST "https://api.apify.com/v2/acts/clearbrookops~saas-pricing-plan-change-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"targets":[{"name":"Linear","url":"https://linear.app/pricing"},{"name":"Supabase","url":"https://supabase.com/pricing"}],"onlyChanges":true}'
+  -d '{"targets":["https://linear.app/pricing","https://supabase.com/pricing"],"onlyChanges":true}'
 ```
 
 ### 4. Python (`apify-client`)

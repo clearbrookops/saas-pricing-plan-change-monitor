@@ -1,8 +1,8 @@
 {
   "targets": [
-    { "name": "Linear", "url": "https://linear.app/pricing" },
-    { "name": "Supabase", "url": "https://supabase.com/pricing" },
-    { "name": "Basecamp", "url": "https://basecamp.com/pricing" }
+    "https://linear.app/pricing",
+    "https://supabase.com/pricing",
+    "https://basecamp.com/pricing"
   ],
   "onlyChanges": false,
   "includeCopyChanges": true,

@@ -33,20 +33,32 @@ TRIAL_RE = re.compile(r"(free\s+trial|\d+[- ]day\s+free|\d+[- ]day\s+trial|try\s
 
 
 def parse_target(entry: Any) -> Optional[Dict[str, str]]:
-    """Accept either a URL string or {'name': 'Linear', 'url': 'https://linear.app/pricing'}."""
+    """Accept either a URL string (or bare domain/path) or {'name': 'Linear', 'url': 'https://linear.app/pricing'}."""
     if isinstance(entry, str):
         url = entry.strip()
-        if not url.startswith(("http://", "https://")):
+        if not url or any(ch.isspace() for ch in url):
             return None
-        host = urlparse(url).netloc.lower().replace("www.", "")
+        if not url.startswith(("http://", "https://")):
+            if "." not in url:
+                return None
+            url = f"https://{url}"
+        host = urlparse(url).netloc.lower().replace("www.", "").split(":", 1)[0]
+        if "." not in host:
+            return None
         name = host.split(".")[0].capitalize()
         return {"name": name, "url": url}
     if isinstance(entry, dict):
-        url = (entry.get("url") or "").strip()
+        raw_url = entry.get("url")
+        if not isinstance(raw_url, str):
+            return None
+        url = raw_url.strip()
         if not url.startswith(("http://", "https://")):
             return None
-        host = urlparse(url).netloc.lower().replace("www.", "")
-        name = (entry.get("name") or host.split(".")[0].capitalize()).strip()
+        host = urlparse(url).netloc.lower().replace("www.", "").split(":", 1)[0]
+        if "." not in host:
+            return None
+        raw_name = entry.get("name")
+        name = (raw_name if isinstance(raw_name, str) and raw_name.strip() else host.split(".")[0].capitalize()).strip()
         return {"name": name, "url": url}
     return None
 

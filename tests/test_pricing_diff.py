@@ -96,3 +96,29 @@ def test_empty_input_falls_back_to_default_targets(monkeypatch):
     assert len(summaries) == 3
     assert len(records) == 3
     assert all(r["changeType"] == "INITIAL" for r in records)
+
+
+def test_bare_domain_and_mangled_targets_fallback(monkeypatch):
+    from src import main as pricing_main
+
+    assert parse_target("linear.app/pricing") == {"name": "Linear", "url": "https://linear.app/pricing"}
+    assert parse_target("2") is None
+    assert parse_target(123) is None
+
+    for mangled in ([2, 1, 3], ["bad"]):
+        seen = []
+
+        def fake_fetch(url, timeout=25):
+            seen.append(url)
+            return 200, url, HTML_V1
+
+        monkeypatch.setattr(pricing_main, "fetch_html", fake_fetch)
+        records, _, summaries = pricing_main.run_pipeline({"targets": mangled}, {})
+
+        assert seen == [
+            "https://linear.app/pricing",
+            "https://supabase.com/pricing",
+            "https://basecamp.com/pricing",
+        ]
+        assert len(summaries) == 3
+        assert len(records) == 3
